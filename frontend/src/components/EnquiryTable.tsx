@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import toast from "react-hot-toast";
 import EnquiryDetailsModal from "./EnquiryDetailsModal";
+import EnquiryEditModal from "./EnquiryEditModal";
 
-// Interface matching your Backend and Zod schema
+// Interface for Enquiry data [cite: 21-27]
 interface Enquiry {
   _id: string;
   clientName: string;
@@ -18,82 +19,85 @@ interface Enquiry {
 const EnquiryTable = () => {
   const [data, setData] = useState<Enquiry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
+  const [selected, setSelected] = useState<Enquiry | null>(null); // For Details View
+  const [editing, setEditing] = useState<Enquiry | null>(null);   // For Edit View
 
-  // Requirement: Read (list view) [cite: 38]
+  // READ: Fetch all enquiries [cite: 35, 38]
   const fetchEnquiries = async () => {
     try {
       const res = await api.get("/enquiries");
       setData(res.data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load enquiries");
     } finally {
       setLoading(false);
     }
   };
 
-  // Requirement: Delete (remove enquiry) [cite: 40]
+  // DELETE: Remove an enquiry [cite: 40]
   const handleDelete = async (e: React.MouseEvent, id: string) => {
-    e.stopPropagation(); // Prevents the modal from opening when clicking delete
-    if (!confirm("Are you sure you want to delete this enquiry?")) return;
-    
+    e.stopPropagation();
+    if (!confirm("Delete this enquiry?")) return;
     try {
       await api.delete(`/enquiries/${id}`);
-      toast.success("Enquiry deleted successfully");
+      toast.success("Enquiry deleted");
       setData((prev) => prev.filter((item) => item._id !== id));
-    } catch (error) {
-      toast.error("Delete operation failed");
+    } catch {
+      toast.error("Delete failed");
     }
+  };
+
+  // UPDATE: Local state sync after edit [cite: 39]
+  const handleUpdate = (updated: Enquiry) => {
+    setData((prev) =>
+      prev.map((item) => (item._id === updated._id ? updated : item))
+    );
   };
 
   useEffect(() => {
     fetchEnquiries();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex justify-center p-10">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-      </div>
-    );
-  }
-
-  if (!data.length) {
-    return (
-      <div className="text-center p-10 bg-gray-50 rounded-lg border">
-        <p className="text-gray-500">No enquiries found. Check back later!</p>
-      </div>
-    );
-  }
+  if (loading) return <div className="p-10 text-center">Loading enquiries...</div>;
+  if (!data.length) return <div className="p-10 text-center text-gray-500">No enquiries found.</div>;
 
   return (
-    <div className="overflow-x-auto border rounded-lg shadow-sm bg-white">
-      {/* Requirement: Display all enquiries in a tabular format [cite: 33] */}
-      <table className="w-full text-sm text-left text-gray-500">
-        <thead className="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+    <div className="bg-white border rounded-lg shadow-sm overflow-hidden">
+      {/* Requirement: Tabular format [cite: 33] */}
+      <table className="w-full text-sm text-left">
+        <thead className="bg-gray-50 text-gray-700 uppercase text-xs border-b">
           <tr>
             <th className="px-6 py-4">Client</th>
             <th className="px-6 py-4">Project</th>
             <th className="px-6 py-4">Budget</th>
-            <th className="px-6 py-4">Date</th>
-            <th className="px-6 py-4 text-center">Actions</th>
+            <th className="px-6 py-4 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y">
           {data.map((item) => (
             <tr
               key={item._id}
-              onClick={() => setSelectedEnquiry(item)} // Requirement: Open popup on row click [cite: 42]
-              className="border-b hover:bg-blue-50/50 cursor-pointer transition-colors"
+              onClick={() => setSelected(item)} // READ: Open details [cite: 41-42]
+              className="hover:bg-gray-50 cursor-pointer transition-colors"
             >
               <td className="px-6 py-4 font-medium text-gray-900">{item.clientName}</td>
               <td className="px-6 py-4">{item.projectName}</td>
               <td className="px-6 py-4">₹{item.budget.toLocaleString()}</td>
-              <td className="px-6 py-4">{new Date(item.createdAt).toLocaleDateString()}</td>
-              <td className="px-6 py-4 text-center">
+              <td className="px-6 py-4 text-right space-x-4">
+                {/* UPDATE: Trigger edit modal [cite: 39] */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setEditing(item);
+                  }}
+                  className="text-blue-600 hover:text-blue-800 font-medium"
+                >
+                  Edit
+                </button>
+                {/* DELETE: Trigger delete [cite: 40] */}
                 <button
                   onClick={(e) => handleDelete(e, item._id)}
-                  className="text-red-600 hover:text-red-800 font-medium transition"
+                  className="text-red-600 hover:text-red-800 font-medium"
                 >
                   Delete
                 </button>
@@ -103,11 +107,20 @@ const EnquiryTable = () => {
         </tbody>
       </table>
 
-      {/* Requirement: Enquiry Details Popup  */}
-      {selectedEnquiry && (
+      {/* Details View Modal [cite: 41] */}
+      {selected && (
         <EnquiryDetailsModal
-          enquiry={selectedEnquiry}
-          onClose={() => setSelectedEnquiry(null)}
+          enquiry={selected}
+          onClose={() => setSelected(null)}
+        />
+      )}
+
+      {/* Edit Form Modal [cite: 39] */}
+      {editing && (
+        <EnquiryEditModal
+          enquiry={editing}
+          onClose={() => setEditing(null)}
+          onUpdated={handleUpdate}
         />
       )}
     </div>
