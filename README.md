@@ -6,8 +6,9 @@ A full-stack portfolio website built with the MERN stack, featuring a client enq
 
 ## Live Demo
 
-- **Frontend:** `<LIVE_URL>`
-- **Backend API:** `<API_URL>`
+- **Frontend:** [Frontend URL](https://portfolio-website-av89312te-vansh160205s-projects.vercel.app/)
+- **Backend API:** [Backend URL](https://portfolio-website-zm2t.onrender.com/health/)
+- **Loom Demo Video:** [Loom Video](https://www.loom.com/share/f4d36660dacb47dc9014c54b2827b72d)
 
 ---
 
@@ -282,6 +283,6 @@ For any questions regarding this submission, please reach out via the provided c
 
 ## Repository
 
-The complete source code with detailed commit history is available at: `<REPOSITORY_URL>`
+The complete source code with detailed commit history is available at: `https://github/Vansh160205/portfolio-website/`
 
 Each commit follows conventional commit standards and represents incremental, logical progress in the development process.
