@@ -8,7 +8,7 @@ const Footer = () => {
           </p>
           <div className="flex items-center gap-6">
             <a 
-              href="https://github.com" 
+              href="https://github.com/Vansh160205" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -19,7 +19,7 @@ const Footer = () => {
               </svg>
             </a>
             <a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/in/vansh-vagadia/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-gray-600 transition-colors"

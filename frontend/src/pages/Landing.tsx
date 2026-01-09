@@ -16,7 +16,7 @@ const Landing = () => {
       <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
         Hi, I'm{" "}
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400">
-          Your Name
+          Vansh Vagadia
         </span>
       </h1>
 
@@ -47,7 +47,7 @@ const Landing = () => {
         </Link>
 
         <a
-          href="#projects"
+          href="https://github.com/Vansh160205?tab=repositories"
           className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 transition-all focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
         >
           View Projects
