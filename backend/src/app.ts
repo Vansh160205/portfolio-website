@@ -7,6 +7,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+import authRoutes from "./routes/auth.routes";
+
+app.use("/api/auth", authRoutes);
 
 
 app.use("/api/enquiries", enquiryRoutes);
