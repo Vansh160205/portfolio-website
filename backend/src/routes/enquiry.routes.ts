@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {
   createEnquiry,
-  getAllEnquiries,
+  getEnquiries,
   getEnquiryById,
   updateEnquiry,
   deleteEnquiry
@@ -15,7 +15,7 @@ const router = Router();
 router.post("/", validate(enquirySchema), createEnquiry);
 
 router.use(requireAuth);
-router.get("/", getAllEnquiries);
+router.get("/", getEnquiries);
 router.get("/:id", getEnquiryById);
 router.put("/:id", validate(enquirySchema), updateEnquiry);
 router.delete("/:id", deleteEnquiry);

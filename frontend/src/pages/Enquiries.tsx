@@ -13,13 +13,15 @@ const Enquiries = () => {
             Manage and track all client enquiries
           </p>
         </div>
-        <div className="flex items-center gap-2 text-sm text-gray-500 bg-white px-4 py-2 rounded-lg border border-gray-200">
-          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-          Live Updates
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-sm text-gray-500 bg-white px-4 py-2 rounded-lg border border-gray-200">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            Live Updates
+          </div>
         </div>
       </div>
 
-      {/* Table */}
+      {/* Table with Search & Pagination */}
       <EnquiryTable />
     </section>
   );
