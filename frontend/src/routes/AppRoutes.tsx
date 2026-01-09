@@ -3,6 +3,8 @@ import MainLayout from "../layouts/MainLayout";
 import Landing from "../pages/Landing";
 import Contact from "../pages/Contact";
 import Enquiries from "../pages/Enquiries";
+import ProtectedRoute from "./ProtectedRoutes";
+import Login from "../pages/Login";
 
 const router = createBrowserRouter([
   {
@@ -10,7 +12,8 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Landing /> },
       { path: "/contact", element: <Contact /> },
-      { path: "/enquiries", element: <Enquiries /> }
+      { path: "/login", element: <Login /> },
+      { element: <ProtectedRoute/>, children:[{path:"/enquiries", element:<Enquiries/>}]}
     ]
   }
 ]);
